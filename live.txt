@@ -1,1 +1,1 @@
-offline
+https://majesty-prints.streamlit.app/?mode=operator

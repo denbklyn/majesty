@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Majesty Prints — Connecting...</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; background: #0f172a; color: #f8fafc; text-align: center; }
+    .box { max-width: 420px; padding: 2rem; border-radius: 12px; background: #1e293b; box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
+    h1 { font-size: 1.4rem; margin-bottom: 0.5rem; }
+    p { color: #94a3b8; font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>👑 Connecting to Majesty Prints...</h1>
+    <p id="status">Fetching live workspace link...</p>
+  </div>
+  <script>
+    (async () => {
+      try {
+        const res = await fetch(`https://api.github.com/repos/denbklyn/majesty/contents/live.txt?t=${Date.now()}`, {
+          cache: 'no-store'
+        });
+        if (!res.ok) throw new Error('Offline');
+        const data = await res.json();
+        const url = atob((data.content || '').replace(/\s/g, '')).trim();
+        if (url && url.startsWith('https://')) {
+          window.location.replace(url);
+        } else {
+          document.getElementById('status').textContent = 'Majesty Prints is currently offline. Ask Dennis to launch the dashboard!';
+        }
+      } catch (e) {
+        document.getElementById('status').textContent = 'Connecting to Majesty Prints... (Mac appears offline right now)';
+      }
+    })();
+  </script>
+</body>
+</html>
